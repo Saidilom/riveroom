@@ -1,0 +1,8 @@
+{
+	"id" : "onr_rooms_dashboard",
+	"name" : "Rooms",
+	"description" : "Rooms dashboard",
+	"icon" : "<i class=\"icon-bed\"></i>",
+	"function" : "onrRoomsDashboard",
+	"active" : 1
+}

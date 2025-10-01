@@ -1,0 +1,125 @@
+.onr-form .onr-field.onr-childrens-field {
+	position:static
+}
+.room-childrens {
+	background-color:#fff;
+}
+.room-childrens + .onr-add {
+	margin-top:9px
+}
+.room-childrens .onr-table.room-children {
+	margin-top:1px;
+	background-color:#F3F5Fa;
+	table-layout:auto;
+}
+.room-childrens .onr-table.room-children:first-child {
+	margin-top:0;
+}
+.room-childrens .onr-table.room-children .onr-row .onr-cell {
+	padding:10px 12px;
+	vertical-align:middle;
+}
+.room-childrens .onr-table.room-children .onr-row .onr-cell.room-children-num {
+	width:60px;
+	text-align:left;
+	max-width:120px;
+	overflow:hidden;
+	white-space:nowrap;
+	text-overflow:ellipsis;
+	background:#E9ECF4;
+}
+.room-childrens .onr-table.room-children .onr-row .onr-cell.room-children-num span {
+	display:inline-block;
+}
+.room-childrens .onr-table.room-children .onr-row .onr-cell.room-children-num span + span {
+	margin-left:6px
+}
+.room-childrens .onr-table.room-children .onr-row .onr-cell.room-children-num span.child-age {
+	font-size:12px
+}
+.room-childrens .onr-table.room-children .onr-row .onr-cell.room-children-select, .room-childrens .onr-table.room-children .onr-row .onr-cell.room-children-age {
+	padding:0;
+}
+.room-childrens .onr-table.room-children .onr-row .onr-cell.room-children-age, .room-childrens .onr-table.room-children .onr-row .onr-cell.room-children-num-age {
+	padding:0 12px;
+	padding-bottom:12px;
+	height:32px;
+	line-height:32px;
+	vertical-align:top;
+}
+.room-childrens .onr-table.room-children .onr-row .onr-cell.room-children-select .onr-custom-select {
+	width:120px
+}
+.room-childrens .onr-table.room-children .onr-row .onr-cell.room-children-select .onr-custom-select .onr-options {
+	width:100%;
+	min-width:100%;
+}
+.room-children .tools {
+	position:absolute;
+	height:32px;
+	top:5px;
+	bottom:auto;
+	right:0;
+	background:#F3F5Fa;
+}
+.room-children .tools .tool-btn {
+	display:inline-block;
+	vertical-align:middle;
+	width:32px;
+	height:32px;
+	line-height:32px;
+	font-size:13px;
+	border-radius:3px;
+	text-align:center;
+	margin-left:0;
+	margin-left:1px;
+	transition: all 0.09s ease-in-out;
+}
+.room-children .tools .tool-btn:last-child {
+	margin-right:6px;
+}
+.room-children .tools .tool-btn.remove-btn {
+	color:#ff8157
+}
+.room-children .tools .tool-btn:active {
+	background:#E9ECF4;
+}
+@media screen and (min-width: 800px) {
+	.room-children .tools .tool-btn:hover {
+		background:#E9ECF4;
+	}
+	.room-children .tools .tool-btn.remove-btn:hover {
+		color:#e3444c
+	}
+}
+.room-childrens .onr-table.room-children .onr-row .onr-cell.room-children-age .child {
+	position:relative;
+	display:inline-block;
+	vertical-align:middle;
+	width:auto;
+	height:32px;
+	line-height:32px;
+	font-size:13px;
+	border-radius:3px;
+	text-align:center;
+	margin-left:0;
+	margin-right:1px;
+	margin-bottom:1px;
+	padding:0 12px;
+	background:#E9ECF4;
+}
+.room-childrens .onr-table.room-children .onr-row .onr-cell.room-children-age .child.none {
+	color:#a9b1c6
+}
+.room-childrens .onr-table.room-children .onr-row .onr-cell.room-children-age .child span {
+	display:inline-block;
+}
+.room-childrens .onr-table.room-children .onr-row .onr-cell.room-children-age .child span + span {
+	padding-left:9px;
+}
+.room-childrens .onr-table.room-children .onr-row .onr-cell.room-children-age .child span.remove {
+	color:#c42124
+}
+.room-childrens .onr-table.room-children .onr-row .onr-cell.room-children-age .child.none span.remove {
+	display:none
+}

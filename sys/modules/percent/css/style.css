@@ -1,0 +1,39 @@
+.onr-percent-field.onr-field .onr-field-tools .onr-tool-btn, .onr-percent-field.onr-field .onr-field-tools .onr-tool-btn:hover {
+	background:#33384d!important;
+	color:#fff;
+}
+.onr-percent-field.onr-field .onr-field-tools .onr-tool-btn.onr-left-value, .onr-percent-field.onr-field .onr-field-tools .onr-tool-btn.onr-left-value:hover {
+	background:#9944ca!important;
+	color:#fff;
+}
+.onr-field .onr-field-tools .onr-tool-btn.onr-percent {
+	width:auto;
+	max-width:120px;
+	padding:0 9px;
+	white-space:nowrap;
+}
+.onr-field .onr-field-tools .onr-tool-btn.onr-percent.onr-left-value {
+	max-width:180px;
+}
+.onr-field .onr-field-tools .onr-tool-btn.onr-percent span {
+	display:inline-block;
+	vertical-align:middle;
+}
+.onr-field .onr-field-tools .onr-tool-btn.onr-percent .show-percent, .onr-field .onr-field-tools .onr-tool-btn.onr-percent .show-now-much {
+	font-weight:500;
+}
+.onr-field .onr-field-tools .onr-tool-btn.onr-percent .now-much-text {
+	max-width:90px;
+    overflow:hidden;
+    white-space:nowrap;
+    text-overflow:ellipsis;
+    line-height:normal;
+	font-size:10px;
+}
+.onr-field .onr-field-tools .onr-tool-btn.onr-percent .show-now-much {
+	max-width:120px;
+    overflow:hidden;
+    white-space:nowrap;
+    text-overflow:ellipsis;
+    line-height:normal;
+}

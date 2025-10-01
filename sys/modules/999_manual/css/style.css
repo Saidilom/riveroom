@@ -1,0 +1,153 @@
+#onr_manual_widget .widget-content {
+	padding-top:0;
+	background:#fff;
+}
+#onr_manual_widget .onr-find-from-manual {
+	padding:0;
+	margin:0;
+	position:relative;
+}
+#onr_manual_widget .onr-find-from-manual label {
+	display:block;
+	max-width:100%;
+	overflow:hidden;
+}
+#onr_manual_widget .onr-find-from-manual label input {
+	display:block;
+	padding:10.5px 9px;
+	background:#F0F2F8;
+	color:#000;
+}
+#onr_manual_widget .onr-find-from-manual button {
+	float:none;
+	clear:both;
+}
+#onr_manual_widget .onr-find-from-manual label + button {
+	margin-top:3px;
+}
+#onr_manual_widget .onr-find-from-manual button, #onr_manual_widget .onr-find-from-manual label input {
+	display:block;
+	width:100%;
+	box-sizing:border-box;
+	border-radius:4.5px
+}
+#onr_manual_widget .onr-find-from-manual button.onr-help-open {
+	margin-bottom:15px;
+}
+
+/* window */
+
+.onr-window-manual .onr-tools-line.onr-manual-tools .onr-search-input input {
+	width:240px;
+}
+
+.onr-window-manual .onr-manual-list {
+	padding:18px;
+}
+
+.onr-window-manual .onr-manual-list .onr-item {
+	border:none;
+	background:none;
+	box-shadow:none;
+}
+.onr-window-manual .onr-manual-list .onr-item.title-block {
+	margin-top:27px;
+	padding-top:27px;
+	border-top:#a9b1c6 1px dashed;
+	font-size: 24px;
+	font-family: 'Gilroy-Medium', 'YandexSansText-Regular', Helvetica, Arial, Tahoma;
+}
+.onr-window-manual .onr-manual-list .onr-item.title-section {
+	margin-top:18px;
+	font-size:18px;
+	font-family: 'YandexSansText-Medium', 'Gilroy-Medium', 'YandexSansText-Regular', Helvetica, Arial, Tahoma;
+}
+.onr-window-manual .onr-manual-list .onr-item.paragraph {
+	font-size:16px;
+	font-family:'YandexSansText-Regular', Tahoma, Arial, Helvetica;
+}
+.onr-window-manual .onr-manual-list .onr-item.paragraph[tabindex] {
+	margin-top:15px;
+	position:relative;
+}
+.onr-window-manual .onr-manual-list .onr-item.paragraph[tabindex]:after {
+	content: '\ed45';
+	font-family: "fontello";
+	font-size:24px;
+	display:block;
+	position:absolute;
+	width:42px;
+	height:42px;
+	line-height:42px;
+	border-radius:100%;
+	top:50%;
+	right:0;
+	margin-top:-21px;
+	text-align:center;
+	background:#fff;
+	transition: transform 0.24s ease;
+}
+.onr-window-manual .onr-manual-list .onr-item.paragraph.show[tabindex]:after {
+	transform: rotate(0.5turn);
+}
+.onr-window-manual .onr-manual-list .onr-item.paragraph[tabindex], .onr-window-manual .onr-manual-list .onr-item.paragraph[tabindex] + .paragraph {
+	padding:15px;
+	background:#fff;
+	border-radius:12px;
+	box-sizing:border-box;
+}
+.onr-window-manual .onr-manual-list .onr-item.paragraph.show[tabindex] {
+	border-radius:12px 12px 0 0;
+}
+.onr-window-manual .onr-manual-list .onr-item.paragraph.show[tabindex] + .paragraph {
+	border-radius:0 0 12px 12px;
+}
+.onr-window-manual .onr-manual-list .onr-item.paragraph[tabindex] + .paragraph {
+	margin-top:0;
+}
+.onr-window-manual .onr-manual-list .paragraph.onr-fullscreen, .onr-window-manual .onr-manual-list .onr-item.paragraph[tabindex] + .paragraph.onr-fullscreen {
+	padding:0;
+}
+.onr-window-manual .onr-manual-list .onr-item.paragraph[tabindex] > p {
+	max-width:81%;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+.onr-window-manual .onr-manual-list .onr-item.paragraph[tabindex] > p > span {
+	display:inline-block;
+	border-bottom:#000 1px dashed;
+}
+.onr-window-manual .onr-manual-list .onr-item p {
+	line-height:1.5
+}
+.onr-window-manual .onr-manual-list .onr-item:first-child {
+	margin-top:0;
+	padding-top:0;
+	border:none;
+}
+.onr-window-manual .onr-manual-list .onr-item p em {
+	font-style:normal;
+	font-family:Consolas,"Courier New",Courier,monospace;
+	display:inline-block;
+	background:#fff;
+	padding-left:6px;
+	padding-right:6px;
+	border-radius:6px
+}
+.onr-window-manual .onr-manual-list .onr-item a {
+	text-decoration:underline
+}
+.onr-window-manual .onr-manual-list .CodeMirror-buttonsPanel {
+	border:#dde2ee 1px solid;
+	background:#F6F8FB
+}
+.onr-window-manual .onr-manual-list .CodeMirror {
+	border:#dde2ee 1px solid;
+}
+.onr-window-manual .onr-manual-list .CodeMirror-buttonsPanel + .CodeMirror {
+	border-top:none;
+}
+.onr-window-manual .onr-manual-list .CodeMirror-buttonsPanel .onr-save-code-btn {
+	display:none;
+}

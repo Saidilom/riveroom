@@ -1,0 +1,8 @@
+{
+	"id" : "onr_event_calendar",
+	"name" : "Event calendar",
+	"description" : "Events, Reminders, Tasks",
+	"icon" : "<i class=\"icon-calendar\"></i>",
+	"function" : "onrEventCalendar",
+	"active" : 1
+}

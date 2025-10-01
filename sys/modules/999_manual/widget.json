@@ -1,0 +1,8 @@
+{
+	"id" : "onr_manual_widget",
+	"name" : "Manual",
+	"description" : "Help and manual",
+	"icon" : "<i class=\"icon-help-2\"></i>",
+	"function" : "onrManualWidget",
+	"active" : 1
+}

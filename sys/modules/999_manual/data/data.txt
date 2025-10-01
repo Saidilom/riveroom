@@ -1,0 +1,409 @@
+Reference
+Introduction:
+This instruction covers the main points that require a separate explanation. Please read it before you start working.
+
+
+Users and groups
+Adding users:
+The "Users" section is intended for administrators and employees of the organization who should have access to this control panel.
+To add a user, open the section of the same name and click the "Add" button in the upper left corner of the window. A new entry will appear and its card will open. Fill in the required fields: Name, Login, Email. After entering the data, set the "Valid" switch to the "Yes" position and click the "Save" button.
+<strong>Note:</strong> The specified order of adding entries is the same for all sections of the system.
+
+Groups and delimited access to sections:
+To give the employee full access to all sections, set the "Administrator" switch to the "Yes" position in the user card. For limited access, there is a "Groups" section.
+In order for users to view records or make changes only in certain sections, create an entry in the "Groups" section. In the "DB sections" item (database sections), add the necessary sections and below in the "Access rights for actions" item, set which actions are allowed to the current group in the listed sections.
+Go to the "Users" section, open the employee card and specify the created group in the "Groups" field. Each user can be a member of several groups with cumulative access rights. 
+
+
+Auto-save
+Backup copies of records:
+To prevent information loss, the system provides an auto-save function, it is triggered when any field is changed and creates a separate copy of the entire current record every 10 seconds. In case of an unstable Internet connection, computer failure, power outages and other failures, you can later return to editing the recording at the time of loss of connection. In this case, a message will be displayed at the top of the card stating that there is an unsaved version of this entry. To open an unsaved copy and continue editing, click on this message. To delete the backup and delete the message, you should save the current recording option.
+
+
+Web parts
+Using web parts on site pages:
+A web part is a construction consisting of PHP, HTML, CSS and JavaScript code that can be placed on any page of the site. Web parts are designed to add arbitrary functionality and design without restrictions, for example: forms, navigation, advertisements, information blocks, etc.
+If you need to place additional elements on the site, create a new entry in the "Web parts" section. Enter the development code in the appropriate fields, set the "Valid" switch to "Yes" and save the entry. 
+All pages of the site are presented in the sections: "Categories", "Articles", "Rooms/Apartments" and "Settings". Each entry in these sections has a "Web parts" tab, it contains fields for selecting web parts that will be connected to the current page. Web parts are added to the main page in the "Settings" section, in the "Home Page" tab. 
+There are two areas on the pages where you can place web parts - before and after the main content. To do this, there are two sets of fields: "Web parts above the content" and "Web parts below the content", several web parts can be added to each area.
+In the original site design theme (frontend), the JavaScript library is used "<a href="https://agwd.ru/js/libs/main/" target="_blank" rel="noopener">agwd.js</a>". It is fully compatible with "jQuery", "React", "Vue" and other well-known libraries. Documentation on <a href="https://agwd.ru/js/libs/main/" target="_blank" rel="noopener">agwd.js</a>.
+Attention! Mistakes made during the development of web parts may cause the site to stop working. When creating web parts, there are no restrictions, which allows you to inject malicious code and gain access to the server. In this regard, it is not recommended to provide access to adding web parts to unverified developers.
+
+
+Orders
+Booking:
+Work with bookings should be performed in the window with the "Orders" list at the top of the control panel. When editing an order opened from this window, a check is performed for overlaps and exceeding the allowed number of guests. The system will not allow the record to be saved if the change of dates (period of stay) overlaps with the dates of another booking of the same room. It is not considered an overlap if the last date of one order coincides with the first date of another, the departure of previous guests and the check-in of the following in the same room may occur on the same day. If an overlay is detected or the allowed number of guests is exceeded, an appropriate warning is displayed.
+You can cancel the reservation by disabling it (setting the "Valid" switch to the "No" position) or deleting the record.
+Attention! The "Orders" section in the list of other sections is available only to users with administrator rights. Changing orders opened in the regular list mode does not go through a check for conflicts with other records and may lead to overlaps. This mode is intended only for working with a list, such as simultaneous shutdown (cancellation) of several orders, mass deletion (cleaning), etc.
+
+
+Filters
+Search and filters:
+In all sections of the database where the list of records is displayed, there is a "Search" button on the toolbar at the top of the window. It opens a window for entering a search query and record filtering parameters. In the search bar, you can specify part of the name, description and other text details.
+You can filter the list of entries by any details. By default, three filter parameters are displayed:
+"Created" - to specify a date or period of two dates in order to get records created on a certain day or period. 
+"Author" - to select the user to get the records created by a specific employee.
+"Valid" - getting a list of records by their status, enabled or disabled.
+If you want to filter the list by other details, click the "Add filter" button at the bottom of the window. A line will appear with a choice of props and a field for entering a value. Unlike a search query, the selection of entries in the filters is based on the exact match of the values. If an exact match is not required, the value must start with the <em>*</em> sign, in this case the filter will select records in which the props contain the specified value, but may not be equal to it. For example, to receive records in which the phone number contains: "+7900", in the field of the corresponding details you should specify: <em>*+7900</em>.
+Filters work on the "And" principle, which means that as a result of selection, records must match the entire set of parameters (props - value). Filters can be combined with a search query.
+
+
+Site map
+For search engines:
+The site map is in XML format, generated automatically. It includes all active pages of the site, except for those where the option "Close the page from indexing in search engines" is enabled.
+The site map is available at: <a href="<URL>?sitemap" target="_blank" rel="noopener"><URL>?sitemap</a>
+
+
+Settings
+Languages:
+The system automatically detects the user's language based on the language set in the browser as the main language. If the user's language is missing from the system or it could not be determined, the site will be displayed in the language specified in the "Default language" option.
+All localization languages (translations) are contained as php files in the <em>./sys/language/</em> directory. In order to add a new language to the system, the corresponding translation file should be placed in this directory, while the file name should consist of two letters (two-letter language code according to ISO 639-1 standard). Copy the contents of the file <em>ru.php</em>, paste into a new file and replace the values of the lines containing the translation into the desired language. After adding the file, the new localization language will automatically appear in the settings, among other languages in the corresponding options.
+
+Payment:
+To add online payment methods, use the "Web parts" section. Create a new account, fill in the fields, save it and specify it as an online payment module (in the settings, the "Payment" tab). This web part will be displayed on the order page, with an offer to pay for it, after the visitor has successfully made a reservation.
+Below is a working example of a web part for online payment.
+PHP code:
+<CODE=PHP>
+<?php
+/*
+In this example, a standard online payment mechanism is implemented, typical for most payment systems such as: YooMoney, PayPal, Robokassa, etc.
+Payment is made on the payment system's website  ($paymentActionUrl). The transfer to the address of the payment system is performed by clicking the "Pay" button. At the same time, a POST request is sent with payment data: amount, purpose of payment, order ID, recipient's details, etc. 
+After successful payment, the payment system sends a return POST request to the previously specified address for data refund ($returnUrl), due to this, the status of the order changes (paid or prepaid), as well as information about the amount received and the time of payment.
+*/
+
+/* the names of the fields of the form with payment data (these values may differ for each payment system, they should be changed according to the documentation) */
+
+$amount_name = 'amount'; // payment amount
+$order_id_name = 'order_id'; // order ID (order number)
+$return_url_name = 'return_url'; // URL for redirecting after making a payment (address for returning data)
+$return_failurl_name = 'fail_url'; // return URL in case of an error
+$currency_name = 'currency'; // currency code
+$order_purpose_name = 'purpose'; purpose of payment, description, other text
+$payer_name_name = 'name'; // payer's name
+$payer_email_name = 'email'; // payer's email
+$business_name = 'business'; // payee (email, wallet number, etc.)
+
+/* if necessary, add the missing fields in the "HTML code" window */
+
+/* names of parameters in the returned data from the payment system (by default, the same) */
+
+$amount_key = $amount_name;
+$order_id_key = $order_id_name;
+
+/* settings */
+
+$paymentActionUrl = 'https://onriv.com/test_payment/'; // address of the payment system
+$returnUrl = ''; // URL for returning data from the payment system (if empty, it will contain the current address order page)
+$returnFailUrl = ''; // URL where the client will return in case of an error
+$orderPayee = 'info@onriv.com'; // payee (email, wallet number, etc.)
+$notification = 1; // send notification of successful payment to the payer's email address
+
+/* --- then do not change it unnecessarily --- */
+
+/* declaring variables (do not fill in) */
+
+$orderID = ''; // Order ID
+$orderAmount = 0; // the full cost of the order
+$orderPrepayment = 0; // the amount of the prepayment already made
+$orderCurrency = ''; // currency code
+
+$orderPayerName = ''; // payer's name
+$orderPayerPhone = ''; // phone number
+$orderPayerEmail = ''; // payer's email
+
+$orderPurpose = ''; // purpose of payment, description, other text
+
+$currencyRight = ''; // currency icon on the right (for display)
+$currencyLeft = ''; // currency icon on the left
+$orderPaid = false; // the sign of a paid order
+$orderActive = false; // indication of a valid order (not canceled)
+$orderActual = false; // indication of the relevance of the order
+
+/* fill in the variables from the order data */
+// $orderData - array with order data (contains values only on the order page)
+
+if (isset($orderData['id']) && !empty($orderData['id']) && is_string($orderData['id'])) {
+	$orderID = $orderData['id'];
+}
+if (isset($orderData['paid']) && !empty($orderData['paid'])) {
+	$orderPaid = true;
+}
+if (isset($orderData['active']) && !empty($orderData['active'])) {
+	$orderActive = true;
+}
+if (isset($orderData['actual']) && !empty($orderData['actual'])) {
+	$orderActual = true;
+}
+if (isset($orderData['amount']) && (float)$orderData['amount'] > 0) {
+	$orderAmount = (float)$orderData['amount'];
+}
+if (isset($orderData['prepayment']) && (float)$orderData['prepayment'] > 0) {
+	$orderPrepayment = (float)$orderData['prepayment'];
+}
+if (isset($orderData['currency']) && !empty($orderData['currency']) && is_string($orderData['currency'])) {
+	$orderCurrency = $orderData['currency'];
+}
+if (isset($orderData['name']) && !empty($orderData['name']) && is_string($orderData['name'])) {
+	$orderPayerName = $orderData['name'];
+}
+if (isset($orderData['phone']) && !empty($orderData['phone']) && is_string($orderData['phone'])) {
+	$orderPayerPhone = $orderData['phone'];
+}
+if (isset($orderData['email']) && !empty($orderData['email']) && is_string($orderData['email'])) {
+	$orderPayerEmail = $orderData['email'];
+}
+if (isset($orderData['purpose']) && !empty($orderData['purpose']) && is_string($orderData['purpose'])) {
+	$orderPurpose = $orderData['purpose'];
+}
+if (isset($orderData['currency_left']) && !empty($orderData['currency_left']) && is_string($orderData['currency_left'])) {
+	$currencyLeft = $orderData['currency_left'];
+}
+if (isset($orderData['currency_right']) && !empty($orderData['currency_right']) && is_string($orderData['currency_right'])) {
+	$currencyRight = $orderData['currency_right'];
+}
+if (empty($returnUrl) && isset($orderData['url']) && !empty($orderData['url']) && is_string($orderData['url'])) {
+	$returnUrl = $orderData['url'];
+}
+if (empty($returnFailUrl)) { $returnFailUrl = $returnUrl; }
+
+/* if a response has been received from the payment system */
+
+header('Access-Control-Allow-Origin: *');
+header('X-XSS-Protection: 1');
+header("Cache-Control: no-cache, must-revalidate"); // HTTP/1.1
+header("Pragma: no-cache"); // HTTP/1.0
+header("Set-Cookie: cross-site-cookie=whatever; SameSite=None; Secure");
+
+$changeOrderError = false;
+if (isset($_POST[$amount_key])) {
+	$orderResult = array();
+	$orderPayment = 0; // receipt amount
+	$orderID = '';
+	if ((float)$_POST[$amount_key] > 0) {
+		$orderPayment = (float)$_POST[$amount_key]; // the amount of the receipt transferred from the payment system
+	}
+	if (isset($_POST[$order_id_key])) {
+		$orderID = $_POST[$order_id_key]; // order ID
+	}
+	
+	// !!! $_order - object for working with orders
+	
+	// $_order->get($id); - returns the order data in the form of an associative array (key => value), where $id is the ID of the order entry in the database (string)
+	
+	if (!empty($_order) && !empty($orderPayment)) {
+		
+		$changeOrderData = array('amount' => $orderPayment, 'id' => $orderID, 'notification' => $notification); // * parameters
+		$changeOrderData = $_order->set($changeOrderData); // changing the order status (it is set automatically depending on the amount received)
+		// * to set the status manually, you should pass it in the "parameters" array in the "status" key as an integer (statuses: 0 - added, 1 - confirmed, 2 - prepaid, 3 - paid)
+		$orderResult = $changeOrderData;
+		if (isset($orderResult['error'])) { // if an error occurred on the side of the current server at the time of the change, write it to the log (will appear file log.txt at the root of the site)
+			$changeOrderError = $orderResult['error'];
+			ag_log(array('id' => $orderID, 'amount' => $orderPayment, 'error' => $changeOrderError));
+		}
+		if (!$changeOrderError) {
+			$myUrl = onrUrl();
+			$myUrl = $myUrl['url'];
+			header('HTTP/1.1 301 Moved //Permanently');
+			header('Location: ' . $myUrl);
+			die();
+		}
+		
+	}
+}
+?>
+</CODE>
+HTML code:
+<CODE=HTML>
+<?php //echo onrPrint($orderData); // displaying all order parameters on the screen ?>
+<?php if (!empty($orderAmount) && !empty($orderActive) && empty($orderPaid)) { // we output the payment form, if the order is not paid in full, valid and the payment amount is not zero ?>
+<div class="payment-form">
+	<h3><span class="name"><?php echo onrTranslate('Online payment'); ?>: </span><span class="select-value"><span class="amount"><?php echo $currencyLeft; ?><span id="select_amount_value" class="number"><?php echo $orderAmount; ?></span><?php echo $currencyRight; ?></span></span><span id="order_pay_comment" class="order-pay-comment"></span></h3>
+	
+	<div class="note"><i class="icon-warning"></i> <?php echo onrTranslate('A test payment will be made without debiting funds'); ?></div>
+	
+	<input type="hidden" id="full_amount" value="<?php echo $orderAmount; ?>">
+	
+	<form id="payment_form" method="post" action="<?php echo $paymentActionUrl; ?>" data-action="<?php echo $paymentActionUrl; ?>" class="form">
+		
+		<input type="hidden" name="<?php echo $order_id_name; ?>" value="<?php echo $orderID; ?>">
+		<input type="hidden" name="<?php echo $return_url_name; ?>" value="<?php echo $returnUrl; ?>">
+		<input type="hidden" name="<?php echo $return_failurl_name; ?>" value="<?php echo $returnFailUrl; ?>">
+		<input type="hidden" name="<?php echo $currency_name; ?>" value="<?php echo $orderCurrency; ?>">
+		<input type="hidden" id="order_purpose" name="<?php echo $order_purpose_name; ?>" value="<?php echo $orderPurpose; ?>">
+		<input type="hidden" name="<?php echo $payer_name_name; ?>" value="<?php echo $orderPayerName; ?>">
+		<input type="hidden" name="<?php echo $payer_email_name; ?>" value="<?php echo $orderPayerEmail; ?>">
+		<input type="hidden" name="<?php echo $business_name; ?>" value="<?php echo $orderPayee; ?>">
+		
+		<div class="select">
+			<select id="select_amount" name="<?php echo $amount_name; ?>">
+				<?php if (!$orderPrepayment) { ?><option value="<?php echo ($orderAmount / 2); ?>"><?php echo onrTranslate('Make an advance payment'); ?> 50%</option><?php } ?>
+				<option value="<?php echo $orderAmount; ?>"><?php echo onrTranslate('Pay for the order in full'); ?></option>
+			</select>
+		</div>
+		
+		<div class="btn">
+			<button class="button" title="<?php echo onrTranslate('Online payment'); ?>"><i class="icon-wallet-1"></i><span><?php echo onrTranslate('To pay'); ?></span></button>
+		</div>
+		
+	</form>
+	
+</div>
+<?php } ?>
+</CODE>
+CSS code:
+<CODE=CSS>
+.payment-form {
+	position:relative;
+	margin:21px 0;
+	background:#fff;
+	padding:15px;
+	border-radius:9px;
+	box-shadow: 0 0 1px 1px rgba(66,87,138,0.01), 0 3px 24px 0 rgba(66,87,138,0.03);
+	overflow:hidden;
+}
+.payment-form * {
+	position:relative;
+	z-index:3;
+}
+.payment-form:after {
+	font-family:icons;
+	content:"\e88a";
+	color:#E9ECF4;
+	font-size:105px;
+	position:absolute;
+	top:15px;
+	right:27px;
+	z-index:1;
+}
+@media screen and (max-width:800px) {
+	.payment-form:after { display:none; }
+}
+.payment-form h3 {
+	margin-bottom:15px;
+	font-size:21px;
+}
+.payment-form h3 span.name {
+	color:#415876;
+}
+.payment-form h3 span.order-pay-comment {
+	color:#415876;
+}
+.payment-form h3 span.number {
+	font-size:27px;
+}
+.payment-form h3 + div.note {
+	margin-bottom:15px;
+	font-size:15px;
+}
+.payment-form .btn, .payment-form .select {
+	display:inline-block;
+	vertical-align:top;
+}
+.payment-form .btn span, .payment-form .btn button, .payment-form .btn i, .payment-form .select select {
+	padding:0;
+	height:42px;
+	line-height:42px;
+	display:inline-block;
+	vertical-align:top;
+}
+.payment-form .select select {
+	background-color:#F0F2F8;
+}
+@media screen and (min-width:800px) {
+	.payment-form .select select:hover {
+		background-color:#E9ECF4;
+	}
+}
+.payment-form .select select:focus {
+	background-color:#dde2ee;
+}
+.payment-form .btn button i, .payment-form .btn button span {
+	font-size:16px;
+}
+.payment-form .btn button i {
+	width:auto;
+	min-width:33px;
+	max-width:33px;
+	text-align:left;
+}
+.payment-form .btn button i + span {
+	max-width:calc(100% - 30px);
+}
+.payment-form .btn button, .payment-form .select select {
+	padding:0 15px;
+	font-size:16px;
+}
+@media screen and (min-width:800px) {
+	.payment-form .btn button, .payment-form .select select {
+		padding:0 15px;
+		font-size:18px;
+	}
+	.payment-form .btn button i, .payment-form .btn button span {
+		font-size:18px;
+	}
+	.payment-form .btn button i {
+		width:auto;
+		min-width:33px;
+		max-width:42px;
+	}
+}
+.payment-form .select select {
+	padding-right:42px
+}
+.payment-form .select + .btn {
+	margin-left:3px;
+}
+
+@media screen and (max-width:600px) {
+	.payment-form .btn, .payment-form .select {
+		display:block;
+		width:100%;
+		margin:0;
+	}
+	.payment-form .select + .btn {
+		margin-left:0;
+		margin-top:3px;
+	}
+	.payment-form .btn button, .payment-form .select select {
+		display:block;
+		width:100%;
+		box-sizing:border-box;
+	}
+	.payment-form .btn button {
+		text-align:center;
+	}
+}
+</CODE>
+JavaScript code:
+<CODE=JS>
+var select_amount = getElement("select_amount");
+var changePurpose = function(event) {
+	if (!this.value) { return; }
+	var showVal = getElement("select_amount_value");
+	if (showVal) { showVal.innerText = this.value; }
+	var fullAmount = getElement("full_amount");
+	if (fullAmount && fullAmount.value) {
+		var payComment = getElement("order_pay_comment");
+		var orderPurpose = getElement("order_purpose");
+		var addText = lng("Prepayment") + ":" + " ";
+		if (fullAmount.value == this.value) {
+			orderPurpose.value = strReplace(addText, "", orderPurpose.value);
+			if (payComment) { payComment.innerText = ""; }
+		} else {
+			orderPurpose.value = addText + orderPurpose.value;
+			if (payComment) { payComment.innerText = " (" + lng("Prepayment") + " 50%)"; }
+		}
+	}
+};
+if (select_amount) {
+	elementOn(select_amount, "change", changePurpose);
+	onTrigger(select_amount, "change");
+}
+</CODE>
+
+
+API
+Interaction with the ONRIV Platform:
+The API is a mechanism that allows real-time data exchange between the ONRIV Platform and third-party services.
+Access to the API is carried out by means of GET and POST requests. The response is generated in JSON.
+Documentation: <a href="<URL>api/doc/" target="_blank" rel="noopener"><URL>api/doc/</a>

@@ -1,0 +1,8 @@
+{
+	"id" : "onr_front_widget",
+	"name" : "Site",
+	"description" : "Go to the main site",
+	"icon" : "<i class=\"icon-home-5\"></i>",
+	"function" : "onrFrontWidget",
+	"active" : 1
+}

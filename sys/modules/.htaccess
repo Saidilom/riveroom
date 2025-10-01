@@ -1,0 +1,4 @@
+<FilesMatch ".(htaccess|htpasswd|json|php|html|htm|log|sh|txt)$">
+Order Allow,Deny
+Deny from all
+</FilesMatch>

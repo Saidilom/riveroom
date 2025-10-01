@@ -1,0 +1,28 @@
+AddDefaultCharset off
+AddDefaultCharset UTF-8
+
+<IfModule mod_deflate.c>
+	<filesmatch ".(gif|jpg|jpeg|png|svg|webp|ico|js|css|pdf|mp4|ogv|webm|flv|swf|eot|ttf|woff|woff2)$">
+		SetOutputFilter DEFLATE
+	</FilesMatch>
+</IfModule>
+
+FileETag MTime Size
+<ifmodule mod_expires.c>
+	<filesmatch ".(gif|png|jpg|jpeg|svg|webp|ico|js|css|pdf|mp4|ogv|webm|flv|swf|eot|ttf|woff|woff2)$">
+		ExpiresActive on
+		ExpiresDefault "access plus 1 year"
+	</filesmatch>
+	<filesmatch ".(wav|mp3|jpg|jpeg)$">
+		ExpiresActive on
+		ExpiresDefault "access plus 1 month"
+	</filesmatch>
+</ifmodule>
+
+<FilesMatch ".(gif|png|jpg|jpeg|svg|webp|ico|js|css|pdf|mp4|ogv|webm|flv|swf|eot|ttf|woff|woff2)$">
+	Header set Cache-Control "max-age=31536000"
+</FilesMatch>
+
+<FilesMatch ".(wav|mp3)$">
+	Header set Cache-Control "max-age=10"
+</FilesMatch>

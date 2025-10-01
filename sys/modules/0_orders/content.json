@@ -1,0 +1,8 @@
+{
+	"id" : "onr_orders_dashboard",
+	"name" : "Orders",
+	"description" : "Orders dashboard",
+	"icon" : "<i class=\"icon-bell-4\"></i>",
+	"function" : "onrOrdersDashboard",
+	"active" : 1
+}

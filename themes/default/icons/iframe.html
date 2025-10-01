@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<meta name="robots" content="noindex, nofollow">
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=6">
+		<link rel="stylesheet" href="css/animation.css">
+		<link rel="stylesheet" href="css/icons.css">
+		<style>
+			body {margin:0;padding:0;font-family:Tahoma,Arial,Helvetica;font-size:16px;color:#000;background:#fff;overflow:hidden}
+			#show {margin:0;padding:0;width:28px;height:18px;max-width:28px;max-height:18px;line-height:18px;text-align:center;overflow:hidden}
+			[class^="icon-"]:before, [class*=" icon-"]:before{width:auto}
+			#show i {font-style:normal}
+			#show img {display:block;line-height:0;margin:0 auto}
+		</style>
+		<link rel="prefetch" href="font/icons.woff" as="font" type="font/woff" crossorigin="anonymous">
+	</head>
+	<body>
+		<div id="show"></div>
+	</body>
+	<script src="../js/functions.js"></script>
+	<script>
+		function showIcon() {
+			var hash = window.location.hash;
+			var get = {};
+			get.current = "";
+			if (hash) {
+				hash = decodeURI(hash);
+				hash = strReplace("#", "", hash);
+				var a = toArray(hash, "&");
+				var b = [];
+				for (var j in a) {
+					b = [];
+					if (a[j]) {
+						b = toArray(a[j], "=");
+						if (b[0]) { get[b[0]] = false; }
+						if (b[1]) { get[b[0]] = b[1]; }
+					}
+				}
+			}
+			var show = getElement("show");
+			if (get.current && show) {
+				if (isImageUrl(get.current)) {
+					show.innerHTML = '<img src="' + get.current + '" width="18" height="18" alt="icon">';
+				} else if (get.current.indexOf("icon") === 0) {
+					show.innerHTML = '<i class="' + get.current + '"></i>';
+				} else {
+					show.innerHTML = '<i>' + get.current + '</i>';
+				}
+			}
+			return false;
+		}
+		window.addEventListener('hashchange', function(){
+			showIcon();
+		});
+		showIcon();
+	</script>
+</html>

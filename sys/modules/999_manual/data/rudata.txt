@@ -1,0 +1,409 @@
+Справка
+Введение:
+В инструкции изложены основные пункты, требующие отдельного пояснения. Пожалуйста, ознакомьтесь с ней перед началом работы.
+
+
+Пользователи и группы
+Добавление пользователей:
+Раздел "Пользователи" предназначен для администраторов и сотрудников организации, которые должны иметь доступ к данной панели управления.
+Что бы добавить пользователя, откройте одноимённый раздел и нажмите кнопку "Добавить" в верхнем левом углу окна. Появится новая запись и откроется её карточка. Заполните обязательные поля: Имя, Логин, Пароль и Эл. почта. После внесения данных, установите переключатель "Действует" в положение "Да" и нажмите кнопку "Сохранить".
+<strong>Примечание:</strong> Указанный порядок добавления записей, аналогичен для всех разделов системы.
+
+Группы и разграниченный доступ к разделам:
+Что бы наделить сотрудника полным доступом, в карточке пользователя установите переключатель "Администратор" в положение "Да". Для ограниченного доступа, предусмотрен раздел "Группы".
+Для того, что бы пользователи могли просматривать записи или вносить изменения только в определённых разделах, создайте запись в разделе "Группы". В опции "Разделы БД" (разделы базы данных), добавьте необходимые разделы и ниже в пункте "Права доступа для действий", установите действия, которые разрешены текущей группе в перечисленных разделах.
+Перейдите в раздел "Пользователи", откройте карточку сотрудника и в поле "Группы" укажите созданную группу. Каждый пользователь может входить в несколько групп, обладая совокупными правами доступа. 
+
+
+Автосохранение
+Резервные копии записей:
+Для предотвращения потери информации, в редакторе записей (карточек) предусмотрена функция автосохранения, она срабатывает при изменении любого поля и создаёт отдельную копию текущей записи каждые 10 секунд. В случае неустойчивого интернет-соединения, перебоях в подаче электроэнергии и других отказах, сохраняется возможность вернуться к редактированию записи на момент потери доступа. В этом случае, в верхней части карточки, будет выведено сообщение о том, что имеется несохранённая версия этой записи. Для того, что бы открыть несохранённую копию и продолжить редактирование, нажмите по этому сообщению. Что бы удалить резервную копию и убрать сообщение, следует сохранить текущий вариант записи.
+
+
+Веб-части
+Использование произвольного кода на страницах сайта:
+Веб-часть — это конструкция состоящая из PHP, HTML, CSS и JavaScript кода, которая может быть помещена на любую страницу сайта. Веб-части предназначены для добавления произвольного функционала и дизайна без ограничений, например: формы, навигация, рекламные объявления, информационные блоки и т.д.
+При необходимости размещения на сайте дополнительных элементов, создайте новую запись в разделе "Веб-части". Внесите код разработки в соответствующие поля, установите переключатель "Действует" в положение "Да" и сохраните запись. 
+Все страницы сайта представлены в разделах: "Категории", "Статьи", "Номера/Апартаменты" и "Настройки". Каждая запись, в этих разделах, имеет вкладку "Веб-части", в ней содержатся поля для выбора веб-частей, которые будут подключены к текущей странице. Добавить веб-части на главную страницу, можно в разделе "Настройки", во вкладке "Главная страница". 
+На страницах предусмотрены две области, в которых можно разместить веб-части - перед основным содержимым и после него. Для этого существует два набора полей: "Веб-части над содержимым" и "Веб-части под содержимым", в каждую область можно добавить по нескольку веб-частей.
+В оригинальной теме оформления сайта (фронтенд), используется JavaScript библиотека "<a href="https://agwd.ru/js/libs/main/" target="_blank" rel="noopener">agwd.js</a>". Она полностью совместима с "jQuery", "React", "Vue" и другими известными библиотеками. Документация по <a href="https://agwd.ru/js/libs/main/" target="_blank" rel="noopener">agwd.js</a>.
+Внимание! Ошибки допущенные при разработке веб-частей могут повлечь остановку работы сайта. При создании веб-частей, отсутствуют какие-либо ограничения, что позволяет внести вредоносный код и получить доступ к серверу. В этой связи, не рекомендуется предоставлять доступ к добавлению веб-частей не проверенным разработчикам.
+
+
+Заказы
+Бронирование:
+Работу с бронированиями следует выполнять в окне со списком "Заказы" в верхней части панели управления. При редактировании заказа, открытого из этого окна, выполняется проверка на предмет накладок и превышения допустимого количества гостей. Система не позволит сохранить запись, если изменение дат (периода пребывания), наложится на даты другого бронирования того же номера. Не считается наложением, если последняя дата одного заказа совпадает с первой датой другого, выезд предыдущих гостей и заселение следующих в один номер, может происходить в тот же день. При обнаружении накладки или превышении допустимого количества гостей, выводится соответствующее предупреждение.
+Отменить бронь, можно по средствам её отключения (установка переключателя "Действует" в положение "Нет") или удаления записи.
+Внимание! Раздел "Заказы" в списке других разделов, доступен только пользователям с правами администратора. Изменение заказов, открытых в режиме обычного списка, не проходит через проверку на конфликты с другими записями и может привести к накладкам. Данный режим предназначен только для работы со списком, например одновременное отключение (отмена) нескольких заказов, массовое удаление (очистка) и т.п.
+
+
+Фильтры
+Поиск и фильтры:
+Во всех разделах базы данных, где выводится список записей, на панели инструментов в верхней части окна, имеется кнопка "Поиск". Она вызывает окно для ввода поискового запроса и параметров фильтрации записей. В строке поиска, можно указать часть названия, описания и других текстовых реквизитов.
+Фильтровать список записей, можно по любым реквизитам. По умолчанию, отображены три параметра фильтра: 
+"Создано" - для указания даты или периода (двух дат), что бы получить записи созданные в определённый день или период. 
+"Автор" - для выбора пользователя, что бы получить записи созданные конкретным сотрудником.
+"Действует" - получение списка записей по их состоянию, включены или отключены.
+Если требуется отфильтровать список по другим реквизитам, нажмите кнопку "Добавить фильтр" внизу окна. Появится строка с выбором реквизита и полем для ввода значения. В отличие от поискового запроса, отбор записей в фильтрах производится по точному совпадению значений по умолчанию. Если точное совпадение не требуется, значение должно начинаться со знака <em>*</em>, в этом случае фильтр отберёт записи, в которых реквизит содержит указанное значение, но может быть ему не равен. Например, для получения записей, в которых номер телефона содержит: "+7900", в поле соответствующего реквизита следует указать: <em>*+7900</em>.
+Фильтры работают по принципу "И", это значит, что в результате отбора, записи должны соответствовать всему набору параметров (реквизит - значение). Фильтры можно комбинировать с поисковым запросом.
+
+
+XML Карта сайта
+Список страниц для индексации в поисковых системах:
+Система генерирует карту сайта в XML формате автоматически. В неё включены все действующие страницы сайта, за исключением тех, где включена опция "Закрыть станицу от индексации в поисковиках".
+Текущая карта сайта доступна по адресу: <a href="<URL>?sitemap" target="_blank" rel="noopener"><URL>?sitemap</a>
+
+
+Настройки
+Языки:
+Система автоматически определяет язык пользователя по установленному в браузере языку в качестве основного. Если язык пользователя отсутствует в системе или его определить не удалось, то сайт будет показан на том языке, который указан в опции "Язык по умолчанию".
+Все языки локализации (переводы), содержатся в виде php файлов в каталоге <em>./sys/language/</em>. Для того, что бы добавить в систему новый язык, в данном каталоге следует разместить соответствующий файл перевода, при этом, имя файла должно состоять из двух букв (двухбуквенный код языка по стандарту ISO 639-1). Скопируйте содержимое файла <em>ru.php</em>, вставьте в новый файл и замените значения строк содержащих перевод на требуемый язык. После добавления файла, новый язык локализации автоматически появится в настройках, среди других языков в соответствующих опциях.
+
+Оплата:
+Для добавления способов онлайн оплаты, используйте раздел "Веб-части". Создайте новую запись, заполните поля, сохраните и укажите её в качестве модуля онлайн оплаты (раздел "Настройки" вкладка "Оплата"). Эта веб-часть, будет отображена на странице заказа, например, с предложением его оплатить, после того, как посетитель успешно оформит бронирование.
+Ниже приведён рабочий пример веб-части для онлайн оплаты.
+PHP код:
+<CODE=PHP>
+<?php
+/*
+В данном примере реализован стандартный механизм онлайн оплаты, типичный для большинства платёжных систем, таких как: ЮMoney, PayPal, Робокасса и др.
+Оплата производится на сайте платёжной системы ($paymentActionUrl). Переход на адрес платёжной системы, выполняется по кнопке "Оплатить". Вместе с этим, отправляется POST запрос с платёжными данными: сумма, назначение платежа, ИД заказа, реквизиты получателя и т.д. 
+После успешной оплаты, платёжная система посылает в ответ POST запрос на ранее указанный адрес для возврата данных ($returnUrl), за счёт этого меняется статус заказа (оплачен или внесена предоплата), а так-же вносится информация о полученной сумме и времени оплаты.
+*/
+
+/* имена полей формы с платежными данными (для каждой платёжной системы эти значения могут отличаться, их следует изменить согласно документации) */
+
+$amount_name = 'amount'; // сумма оплаты 
+$order_id_name = 'order_id'; // ИД заказа (номер заказа)
+$return_url_name = 'return_url'; // URL-адрес для редиректа после совершения оплаты (адрес для возврата данных)
+$return_failurl_name = 'fail_url'; // URL-адрес возврата на случай ошибки
+$currency_name = 'currency'; // код валюты
+$order_purpose_name = 'purpose'; // назначение платежа, описание, прочий текст
+$payer_name_name = 'name'; // имя плательщика
+$payer_email_name = 'email'; // email плательщика
+$business_name = 'business'; // получатель платежа (email, номер кошелька и др.)
+
+/* при необходимости, добавьте недостающие поля в окне "HTML код"
+
+/* имена параметров в возвращаемых данных от платёжной системы (по умолчанию те-же) */
+
+$amount_key = $amount_name;
+$order_id_key = $order_id_name;
+
+/* настройки | settings */
+
+$paymentActionUrl = 'https://onriv.com/test_payment/'; // адрес платёжной системы
+$returnUrl = ''; // URL для возврата данных от платёжной системы (если пусто, будет содержать текущий адрес страницы заказа)
+$returnFailUrl = ''; // URL куда клиент вернется в случае ошибки
+$orderPayee = 'info@onriv.com'; // получатель платежа (email, номер кошелька и др.)
+$notification = 1; // отправить уведомление об успешной оплате на email адрес плательщика
+
+/* --- далее не менять без необходимости --- */
+
+/* объявление переменных (не заполнять) */
+
+$orderID = ''; // ИД заказа
+$orderAmount = 0; // полная стоимость заказа
+$orderPrepayment = 0; // сумма уже внесённой предоплаты
+$orderCurrency = ''; // код валюты
+
+$orderPayerName = ''; // имя плательщика
+$orderPayerPhone = ''; // номер телефона плательщика
+$orderPayerEmail = ''; // email плательщика
+
+$orderPurpose = ''; // назначение платежа, описание, прочий текст
+
+$currencyRight = ''; // значок валюты справа (для вывода на экран)
+$currencyLeft = ''; // значок валюты слева
+$orderPaid = false; // признак оплаченного заказа
+$orderActive = false; // признак действующего заказа (не отменён)
+$orderActual = false; // признак актуальности заказа
+
+/* заполняем переменные из данных заказа */
+// $orderData - массив с данными заказа (содержит значения только если открыта страница заказа)
+
+if (isset($orderData['id']) && !empty($orderData['id']) && is_string($orderData['id'])) {
+	$orderID = $orderData['id'];
+}
+if (isset($orderData['paid']) && !empty($orderData['paid'])) {
+	$orderPaid = true;
+}
+if (isset($orderData['active']) && !empty($orderData['active'])) {
+	$orderActive = true;
+}
+if (isset($orderData['actual']) && !empty($orderData['actual'])) {
+	$orderActual = true;
+}
+if (isset($orderData['amount']) && (float)$orderData['amount'] > 0) {
+	$orderAmount = (float)$orderData['amount'];
+}
+if (isset($orderData['prepayment']) && (float)$orderData['prepayment'] > 0) {
+	$orderPrepayment = (float)$orderData['prepayment'];
+}
+if (isset($orderData['currency']) && !empty($orderData['currency']) && is_string($orderData['currency'])) {
+	$orderCurrency = $orderData['currency'];
+}
+if (isset($orderData['name']) && !empty($orderData['name']) && is_string($orderData['name'])) {
+	$orderPayerName = $orderData['name'];
+}
+if (isset($orderData['phone']) && !empty($orderData['phone']) && is_string($orderData['phone'])) {
+	$orderPayerPhone = $orderData['phone'];
+}
+if (isset($orderData['email']) && !empty($orderData['email']) && is_string($orderData['email'])) {
+	$orderPayerEmail = $orderData['email'];
+}
+if (isset($orderData['purpose']) && !empty($orderData['purpose']) && is_string($orderData['purpose'])) {
+	$orderPurpose = $orderData['purpose'];
+}
+if (isset($orderData['currency_left']) && !empty($orderData['currency_left']) && is_string($orderData['currency_left'])) {
+	$currencyLeft = $orderData['currency_left'];
+}
+if (isset($orderData['currency_right']) && !empty($orderData['currency_right']) && is_string($orderData['currency_right'])) {
+	$currencyRight = $orderData['currency_right'];
+}
+if (empty($returnUrl) && isset($orderData['url']) && !empty($orderData['url']) && is_string($orderData['url'])) {
+	$returnUrl = $orderData['url'];
+}
+if (empty($returnFailUrl)) { $returnFailUrl = $returnUrl; }
+
+/* если поступил ответ от платёжной системы */
+
+header('Access-Control-Allow-Origin: *');
+header('X-XSS-Protection: 1');
+header("Cache-Control: no-cache, must-revalidate"); // HTTP/1.1
+header("Pragma: no-cache"); // HTTP/1.0
+header("Set-Cookie: cross-site-cookie=whatever; SameSite=None; Secure");
+
+$changeOrderError = false;
+if (isset($_POST[$amount_key])) {
+	$orderResult = array();
+	$orderPayment = 0; // сумма поступления
+	$orderID = '';
+	if ((float)$_POST[$amount_key] > 0) {
+		$orderPayment = (float)$_POST[$amount_key]; // сумма поступления переданная от платёжной системы
+	}
+	if (isset($_POST[$order_id_key])) {
+		$orderID = $_POST[$order_id_key]; // ИД заказа
+	}
+	
+	// !!! $_order - объект для работы с заказами
+	
+	// $_order->get($id); - вернёт данные любого заказа в виде ассоциативного массива (реквизит(ключ) => значение), где $id - идентификатор записи заказа в БД (строка)
+	
+	if (!empty($_order) && !empty($orderPayment)) {
+		
+		$changeOrderData = array('amount' => $orderPayment, 'id' => $orderID, 'notification' => $notification); // * параметры
+		$changeOrderData = $_order->set($changeOrderData); // меняем статус заказа (устанавливается автоматически в зависимости от полученной суммы)
+		// * что бы установить статус в ручную, следует передать его в массиве "параметры" в реквизите (ключе) 'status' в виде целого числа (статусы: 0 - добавлен, 1 - подтверждён, 2 - внесена предоплата, 3 - оплачен)
+		$orderResult = $changeOrderData;
+		if (isset($orderResult['error'])) { // если в момент изменения произошла ошибка на стороне текущего сервера, записываем её в лог (файл log.txt появится в корне сайта)
+			$changeOrderError = $orderResult['error'];
+			ag_log(array('id' => $orderID, 'amount' => $orderPayment, 'error' => $changeOrderError));
+		}
+		if (!$changeOrderError) {
+			$myUrl = onrUrl();
+			$myUrl = $myUrl['url'];
+			header('HTTP/1.1 301 Moved //Permanently');
+			header('Location: ' . $myUrl);
+			die();
+		}
+		
+	}
+}
+?>
+</CODE>
+HTML код:
+<CODE=HTML>
+<?php //echo onrPrint($orderData); // вывод всех параметров заказа на экран ?>
+<?php if (!empty($orderAmount) && !empty($orderActive) && empty($orderPaid)) { // выводим форму оплаты, если заказ не оплачен полностью, действующий и сумма оплаты не ноль ?>
+<div class="payment-form">
+	<h3><span class="name"><?php echo onrTranslate('Online payment'); ?>: </span><span class="select-value"><span class="amount"><?php echo $currencyLeft; ?><span id="select_amount_value" class="number"><?php echo $orderAmount; ?></span><?php echo $currencyRight; ?></span></span><span id="order_pay_comment" class="order-pay-comment"></span></h3>
+	
+	<div class="note"><i class="icon-warning"></i> <?php echo onrTranslate('A test payment will be made without debiting funds'); ?></div>
+	
+	<input type="hidden" id="full_amount" value="<?php echo $orderAmount; ?>">
+	
+	<form id="payment_form" method="post" action="<?php echo $paymentActionUrl; ?>" data-action="<?php echo $paymentActionUrl; ?>" class="form">
+		
+		<input type="hidden" name="<?php echo $order_id_name; ?>" value="<?php echo $orderID; ?>">
+		<input type="hidden" name="<?php echo $return_url_name; ?>" value="<?php echo $returnUrl; ?>">
+		<input type="hidden" name="<?php echo $return_failurl_name; ?>" value="<?php echo $returnFailUrl; ?>">
+		<input type="hidden" name="<?php echo $currency_name; ?>" value="<?php echo $orderCurrency; ?>">
+		<input type="hidden" id="order_purpose" name="<?php echo $order_purpose_name; ?>" value="<?php echo $orderPurpose; ?>">
+		<input type="hidden" name="<?php echo $payer_name_name; ?>" value="<?php echo $orderPayerName; ?>">
+		<input type="hidden" name="<?php echo $payer_email_name; ?>" value="<?php echo $orderPayerEmail; ?>">
+		<input type="hidden" name="<?php echo $business_name; ?>" value="<?php echo $orderPayee; ?>">
+		
+		<div class="select">
+			<select id="select_amount" name="<?php echo $amount_name; ?>">
+				<?php if (!$orderPrepayment) { ?><option value="<?php echo ($orderAmount / 2); ?>"><?php echo onrTranslate('Make an advance payment'); ?> 50%</option><?php } ?>
+				<option value="<?php echo $orderAmount; ?>"><?php echo onrTranslate('Pay for the order in full'); ?></option>
+			</select>
+		</div>
+		
+		<div class="btn">
+			<button class="button" title="<?php echo onrTranslate('Online payment'); ?>"><i class="icon-wallet-1"></i><span><?php echo onrTranslate('To pay'); ?></span></button>
+		</div>
+		
+	</form>
+	
+</div>
+<?php } ?>
+</CODE>
+CSS код:
+<CODE=CSS>
+.payment-form {
+	position:relative;
+	margin:21px 0;
+	background:#fff;
+	padding:15px;
+	border-radius:9px;
+	box-shadow: 0 0 1px 1px rgba(66,87,138,0.01), 0 3px 24px 0 rgba(66,87,138,0.03);
+	overflow:hidden;
+}
+.payment-form * {
+	position:relative;
+	z-index:3;
+}
+.payment-form:after {
+	font-family:icons;
+	content:"\e88a";
+	color:#E9ECF4;
+	font-size:105px;
+	position:absolute;
+	top:15px;
+	right:27px;
+	z-index:1;
+}
+@media screen and (max-width:800px) {
+	.payment-form:after { display:none; }
+}
+.payment-form h3 {
+	margin-bottom:15px;
+	font-size:21px;
+}
+.payment-form h3 span.name {
+	color:#415876;
+}
+.payment-form h3 span.order-pay-comment {
+	color:#415876;
+}
+.payment-form h3 span.number {
+	font-size:27px;
+}
+.payment-form h3 + div.note {
+	margin-bottom:15px;
+	font-size:15px;
+}
+.payment-form .btn, .payment-form .select {
+	display:inline-block;
+	vertical-align:top;
+}
+.payment-form .btn span, .payment-form .btn button, .payment-form .btn i, .payment-form .select select {
+	padding:0;
+	height:42px;
+	line-height:42px;
+	display:inline-block;
+	vertical-align:top;
+}
+.payment-form .select select {
+	background-color:#F0F2F8;
+}
+@media screen and (min-width:800px) {
+	.payment-form .select select:hover {
+		background-color:#E9ECF4;
+	}
+}
+.payment-form .select select:focus {
+	background-color:#dde2ee;
+}
+.payment-form .btn button i, .payment-form .btn button span {
+	font-size:16px;
+}
+.payment-form .btn button i {
+	width:auto;
+	min-width:33px;
+	max-width:33px;
+	text-align:left;
+}
+.payment-form .btn button i + span {
+	max-width:calc(100% - 30px);
+}
+.payment-form .btn button, .payment-form .select select {
+	padding:0 15px;
+	font-size:16px;
+}
+@media screen and (min-width:800px) {
+	.payment-form .btn button, .payment-form .select select {
+		padding:0 15px;
+		font-size:18px;
+	}
+	.payment-form .btn button i, .payment-form .btn button span {
+		font-size:18px;
+	}
+	.payment-form .btn button i {
+		width:auto;
+		min-width:33px;
+		max-width:42px;
+	}
+}
+.payment-form .select select {
+	padding-right:42px
+}
+.payment-form .select + .btn {
+	margin-left:3px;
+}
+
+@media screen and (max-width:600px) {
+	.payment-form .btn, .payment-form .select {
+		display:block;
+		width:100%;
+		margin:0;
+	}
+	.payment-form .select + .btn {
+		margin-left:0;
+		margin-top:3px;
+	}
+	.payment-form .btn button, .payment-form .select select {
+		display:block;
+		width:100%;
+		box-sizing:border-box;
+	}
+	.payment-form .btn button {
+		text-align:center;
+	}
+}
+</CODE>
+JavaScript код:
+<CODE=JS>
+var select_amount = getElement("select_amount");
+var changePurpose = function(event) {
+	if (!this.value) { return; }
+	var showVal = getElement("select_amount_value");
+	if (showVal) { showVal.innerText = this.value; }
+	var fullAmount = getElement("full_amount");
+	if (fullAmount && fullAmount.value) {
+		var payComment = getElement("order_pay_comment");
+		var orderPurpose = getElement("order_purpose");
+		var addText = lng("Prepayment") + ":" + " ";
+		if (fullAmount.value == this.value) {
+			orderPurpose.value = strReplace(addText, "", orderPurpose.value);
+			if (payComment) { payComment.innerText = ""; }
+		} else {
+			orderPurpose.value = addText + orderPurpose.value;
+			if (payComment) { payComment.innerText = " (" + lng("Prepayment") + " 50%)"; }
+		}
+	}
+};
+if (select_amount) {
+	elementOn(select_amount, "change", changePurpose);
+	onTrigger(select_amount, "change");
+}
+</CODE>
+
+
+API
+Взаимодействие с ONRIV Platform:
+API представляет собой механизм, позволяющий в реальном времени обмениваться данными между "ONRIV Platform" (текущей системой) и сторонними сервисами.
+Обращение к API осуществляется по средствам GET и POST запросов. Ответ формируется в JSON.
+Документация: <a href="<URL>api/doc/" target="_blank" rel="noopener"><URL>api/doc/</a>

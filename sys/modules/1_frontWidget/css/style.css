@@ -1,0 +1,72 @@
+#onr_front_widget .widget-content {
+	padding-top:0;
+	background:#fff;
+}
+#onr_front_widget .fw-screen {
+	position:relative;
+	background: #F3F5Fa;
+	border-radius:3.9px;
+	padding:0;
+	margin:0 auto;
+}
+#onr_front_widget .fw-screen img {
+	display:block;
+	line-height:0;
+	width:100%;
+	height:auto;
+	border-radius:4.5px
+}
+#onr_front_widget .fw-screen img.noscreen {
+	width:90px;
+	max-width:100%;
+	margin:0 auto;
+	padding: 45px 0;
+}
+#onr_front_widget .onr-button {
+	width:100%;
+	display:block;
+	text-align:center;
+	float:none;
+	margin-top:6px;
+}
+#onr_front_widget .onr-button:first-child {
+	margin-top:0;
+}
+#onr_front_widget .fw-screen .onr-btn {
+	position:absolute;
+	width:36px;
+	height:36px;
+	line-height:36px;
+	text-align:center;
+	top:15px;
+	right:15px;
+	border-radius:100%;
+	visibility:hidden;
+	opacity:0;
+	transition: opacity 0.15s ease-in-out 0s;
+	background:#fff;
+	color:#000;
+	box-shadow: 0 0 1px 1px rgba(9,48,93,.01), 0 1px 4.5px 0 rgba(9,48,93,.03);
+}
+#onr_front_widget .fw-screen:hover .onr-btn {
+	transition: opacity 0.3s ease-in-out 1.5s;
+	visibility:visible;
+	opacity:1;
+}
+#onr_front_widget .fw-screen.noscreen:hover .onr-btn {
+	transition: opacity 0.15s ease-in-out 0s;
+}
+#onr_front_widget .fw-screen:hover .onr-btn[disabled] {
+	visibility:visible;
+	opacity:1;
+	color:#a9b1c6;
+}
+#onr_front_widget .fw-screen .onr-btn i {
+	position:relative;
+}
+#onr_front_widget .fw-screen .onr-btn:active i {
+	top:1px;
+}
+#onr_front_widget .fw-screen .onr-btn span {
+	display:none;
+}

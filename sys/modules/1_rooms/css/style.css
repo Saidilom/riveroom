@@ -1,0 +1,319 @@
+#onr_rooms_dashboard {
+	position:relative;
+	background: #fff;
+	box-shadow: 0 0 1px 1px rgba(9,48,93,.01), 0 6px 24px 0 rgba(9,48,93,.03);
+	top:auto;
+	left:auto;
+	width:auto;
+	height:auto;
+	min-height:240px;
+}
+#onr_rooms_dashboard .animate-spin{-moz-animation:spin 0.9s infinite linear;-o-animation:spin 2s infinite linear;-webkit-animation:spin 0.9s infinite linear;animation:spin 0.9s infinite linear;}
+#onr_rooms_dashboard .onr-module-content {
+	position:relative;
+	box-sizing:border-box;
+	width:100%;
+	height:100%;
+}
+
+#onr_rooms_dashboard .onr-module-content .onr-rooms-list {
+	position:relative;
+	box-sizing:border-box;
+	max-width:100%;
+	max-height:510px;
+	overflow:auto;
+	border-radius:4px;
+}
+
+html #onr_rooms_dashboard *{scrollbar-width:auto;scrollbar-color:#dde2ee}
+@media screen and (min-width:600px){html #onr_rooms_dashboard *::-webkit-scrollbar, html #onr_rooms_dashboard *::-webkit-scrollbar{height:12px;width:12px}}
+html #onr_rooms_dashboard *::-webkit-scrollbar-track, html #onr_rooms_dashboard *::-webkit-scrollbar-track{background:#F3F5Fa; border-radius:6px }
+html #onr_rooms_dashboard *::-webkit-scrollbar-thumb, html #onr_rooms_dashboard *::-webkit-scrollbar-thumb{background-color:#dde2ee;border-radius:12px;border:1px solid #F3F5Fa}
+html #onr_rooms_dashboard *::-webkit-scrollbar-thumb:hover, html #onr_rooms_dashboard *::-webkit-scrollbar-thumb:hover{background-color:#c8cedf}
+
+#onr_rooms_dashboard .wait {
+	display:block;
+	position:absolute;
+	width:90px;
+	height:90px;
+	line-height:90px;
+	font-size:90px;
+	left:50%;
+	top:50%;
+	right:auto;
+	bottom:auto;
+	margin: 0 auto;
+	margin-top:-45px;
+	margin-left:-45px;
+	text-align:center;
+	z-index:99;
+	border-radius:100%;
+	background:#dde2ee;
+	opacity:0.75;
+}
+#onr_rooms_dashboard .wait i {
+	display:block;
+	margin: 0 auto;
+	position:absolute;
+	font-size:0;
+	line-height:54px;
+	width:54px;
+	height:54px;
+	left:50%;
+	top:50%;
+	margin-top:-27px;
+	margin-left:-27px;
+	color:#505971;
+	padding:0;
+	text-align:center;
+}
+#onr_rooms_dashboard .wait i:before {
+	font-size:54px;
+}
+
+#onr_rooms_dashboard .onr-module-content .onr-msg {
+	background:#F0F2F8;
+	padding:30px;
+	border-left:#2a8cc0 3.9px solid;
+	margin:6px 0;
+}
+#onr_rooms_dashboard .onr-module-content .onr-msg.error {
+	border-color:#e04649;
+}
+#onr_rooms_dashboard .onr-module-content .onr-msg.warning {
+	border-color:#fab700;
+}
+#onr_rooms_dashboard .onr-module-content .onr-msg.done {
+	border-color:#00a86b;
+}
+
+#onr_rooms_dashboard .onr-rooms-tools {
+	white-space:nowrap;
+	max-width:100%;
+	overflow:hidden;
+	border-radius:4px;
+	/*
+	background:#F0F2F8;
+	margin-bottom:12px;
+	padding:12px;
+	*/
+	padding-bottom:7.5px;
+}
+#onr_rooms_dashboard .onr-rooms-tools form {
+	display:block;
+	max-width:100%;
+	overflow:auto;
+}
+#onr_rooms_dashboard .onr-rooms-tools .label-title {
+	display:inline-block;
+	vertical-align:top;
+	font-size: 0;
+	letter-spacing: 0;
+	height: 33px;
+	line-height: 33px;
+	margin-bottom:4.5px;
+}
+#onr_rooms_dashboard .onr-rooms-tools .label-title i, #onr_rooms_dashboard .onr-rooms-tools .label-title span {
+	display:inline-block;
+	vertical-align:middle;
+}
+#onr_rooms_dashboard .onr-rooms-tools .label-title i + span {
+	margin-left:12px
+}
+#onr_rooms_dashboard .onr-rooms-tools label {
+	display:inline-block;
+	vertical-align:top;
+	white-space:nowrap;
+	width:auto;
+	overflow:hidden;
+	position:relative;
+	height: 33px;
+	line-height: 33px;
+	min-width: 15px;
+	margin: 0;
+	padding: 0;
+	margin-bottom: 4.5px;
+	margin-right: 4.5px;
+	font-size: 0;
+	letter-spacing: 0;
+	text-align: center;
+	background:none;
+	outline: none;
+	border: none;
+	text-decoration: none;
+}
+#onr_rooms_dashboard .onr-rooms-tools .label-title + label {
+	margin-left:12px
+}
+#onr_rooms_dashboard .onr-rooms-tools label *, #onr_rooms_dashboard .onr-rooms-tools .label-title * {
+	font-size:16px;
+	letter-spacing:normal;
+}
+
+#onr_rooms_dashboard .onr-rooms-tools label input {
+	display:inline-block;
+	font-size:18px;
+	height:33px;
+	line-height:34px;
+	padding: 0 6px;
+	padding-right:0;
+	width:205px;
+	background:#F0F2F8;
+	text-align:center;
+	box-sizing:border-box;
+	border-radius:4.5px 0 0 4.5px;
+	border:none;
+}
+@media screen and (max-width:600px) {
+	#onr_rooms_dashboard .onr-rooms-tools .label-title {
+		margin:0;
+	}
+	#onr_rooms_dashboard .onr-rooms-tools .label-title + label {
+		display:block;
+		width:100%;
+		margin:0;
+	}
+	#onr_rooms_dashboard .onr-rooms-tools label input {
+		width:87%;
+		width:calc(100% - 33px);
+	}
+}
+@media screen and (min-width:800px) {
+	#onr_rooms_dashboard .onr-rooms-tools label input:hover {
+		background:#E9ECF4
+	}
+}
+#onr_rooms_dashboard .onr-rooms-tools label input:focus {
+	background:#dde2ee
+}
+#onr_rooms_dashboard .onr-rooms-tools label input + span {
+	display:inline-block;
+	vertical-align:top;
+	white-space:nowrap;
+	width:auto;
+	overflow:hidden;
+	position:relative;
+	width:33px;
+	height:33px;
+	line-height:33px;
+	margin:0;
+	padding:0;
+	font-size:0;
+	letter-spacing:0;
+	text-align:center;
+	background:#F0F2F8;
+	border-radius:0 4.5px 4.5px 0;
+	user-select:none;
+}
+#onr_rooms_dashboard .onr-rooms-tools label input + span small {
+	display:block;
+    position:absolute;
+    width:24px;
+    height:24px;
+    line-height:24px;
+    top:50%;
+    margin-top:-12px;
+    left:auto;
+    right:4.5px;
+    border-radius:1.8px;
+    text-align:center;
+    background:#fff;
+    color:#000;
+    font-size:18px;
+    user-select:none;
+}
+@media screen and (min-width:800px) {
+	#onr_rooms_dashboard .onr-rooms-tools label input:hover + span {
+		background:#E9ECF4
+	}
+}
+#onr_rooms_dashboard .onr-rooms-tools label input:focus + span {
+	background:#dde2ee
+}
+#onr_rooms_dashboard .onr-rooms-tools label input + span * {
+	font-size:18px;
+	position:relative;
+}
+#onr_rooms_dashboard .onr-rooms-tools label input + span:active small {
+	line-height:26px;
+}
+#onr_rooms_dashboard .onr-rooms-tools label input + span[disabled] {
+	color:#a9b1c6
+}
+
+#onr_rooms_dashboard .onr-module-content table.rooms-table {
+	border-radius:4px;
+}
+#onr_rooms_dashboard .onr-module-content table.rooms-table tr th, #onr_rooms_dashboard .onr-module-content table.rooms-table tr td {
+	/*border:none;*/
+	border-color:#fff;
+	width:16.5%;
+}
+#onr_rooms_dashboard .onr-module-content table.rooms-table tr th.title, #onr_rooms_dashboard .onr-module-content table.rooms-table tr td.title {
+	width:50%;
+}
+#onr_rooms_dashboard .onr-module-content table.rooms-table tr th {
+	background:#E9ECF4
+}
+#onr_rooms_dashboard .onr-module-content table.rooms-table tr th:first-child {
+	border-radius:4px 0 0 0;
+}
+#onr_rooms_dashboard .onr-module-content table.rooms-table tr th:last-child {
+	border-radius:0 4px 0 0;
+}
+#onr_rooms_dashboard .onr-module-content table.rooms-table tr:last-child td:first-child {
+	border-radius:0 0 0 4px;
+}
+#onr_rooms_dashboard .onr-module-content table.rooms-table tr:last-child td:last-child {
+	border-radius:0 0 4px 0;
+}
+#onr_rooms_dashboard .onr-module-content table.rooms-table tr th span { 
+	color:#415876;
+	font-size:14px;
+}
+#onr_rooms_dashboard .onr-module-content table.rooms-table tr td {
+	background:#F0F2F8;
+	font-family: 'Gilroy-Regular', 'YandexSansText-Regular', Helvetica, Arial, Tahoma;
+}
+#onr_rooms_dashboard .onr-module-content table.rooms-table tr td.book, #onr_rooms_dashboard .onr-module-content table.rooms-table tr td.quantity {
+	font-family: 'Gilroy-Light', 'YandexSansText-Light', Helvetica, Arial, Tahoma;
+}
+#onr_rooms_dashboard .onr-module-content table.rooms-table tr:nth-child(even) td {
+	background:#F6F8FB
+}
+@media screen and (min-width:800px) {
+	#onr_rooms_dashboard .onr-module-content table.rooms-table tr:hover td {
+		background:#e0ffe4;
+	}
+	#onr_rooms_dashboard .onr-module-content table.rooms-table tr.notice:hover td {
+		background:#e0efff;
+	}
+}
+#onr_rooms_dashboard .onr-module-content table.rooms-table tr.empty td {
+	background:#fff5e0;
+}
+#onr_rooms_dashboard .onr-module-content table.rooms-table tr.error td {
+	background:#fddddd;
+}
+#onr_rooms_dashboard .onr-module-content table.rooms-table tr td.title[tabindex] span {
+	color:#000;
+	border-bottom:#000 1px dashed;
+	position:relative;
+}
+/*
+@media screen and (min-width:800px) {
+	#onr_rooms_dashboard .onr-module-content table.rooms-table tr td.title[tabindex]:hover span {
+		color:#19709f;
+		border-color:#19709f
+	}
+}
+*/
+#onr_rooms_dashboard .onr-module-content table.rooms-table tr td.title[tabindex]:active span {
+	color:#2381b3;
+	border-color:#2381b3;
+	top:1px;
+}
+#onr_rooms_dashboard .onr-module-content table.rooms-table tr td.left span {
+	/*font-weight:bold;*/
+	font-family: 'Gilroy-Medium', 'YandexSansText-Medium', Helvetica, Arial, Tahoma;
+}
